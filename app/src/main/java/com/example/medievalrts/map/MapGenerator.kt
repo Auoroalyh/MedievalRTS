@@ -1,12 +1,15 @@
 
+
 package com.example.medievalrts.map
 
 import kotlin.math.abs
 import kotlin.random.Random
 
-class MapGenerator {
+class MapGenerator(
+    private val seed: Int = Random.nextInt()
+) {
 
-    fun generate(seed: Int = Random.nextInt()): MapData {
+    fun generate(): MapData {
         val map = MapData()
         val random = Random(seed)
 
@@ -71,7 +74,6 @@ class MapGenerator {
         var drift = 0
 
         for (y in 0 until map.height) {
-            // 避免河流每一格都剧烈转弯
             if (random.nextFloat() < 0.35f) {
                 drift = random.nextInt(-1, 2)
             }
@@ -82,6 +84,7 @@ class MapGenerator {
 
             for (offset in -6..6) {
                 val x = riverX + offset
+
                 if (x !in 0 until map.width) continue
 
                 val distance = abs(offset)
@@ -121,3 +124,4 @@ class MapGenerator {
         return map
     }
 }
+
