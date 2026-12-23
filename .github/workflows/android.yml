@@ -1,3 +1,4 @@
+
 name: Build MedievalRTS
 
 on:
@@ -14,37 +15,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 下载 GitHub 仓库代码
       - name: Checkout
         uses: actions/checkout@v4
 
+      # 安装 Java 17
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
+      # 配置 Gradle
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
 
+      # 配置 Android SDK
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android Licenses
-        run: yes | sdkmanager --licenses || true
-
+      # 安装 Android SDK 并接受许可
       - name: Install Android SDK
         run: |
-          sdkmanager "platform-tools"
-          sdkmanager "platforms;android-35"
-          sdkmanager "build-tools;35.0.0"
+          yes | sdkmanager --licenses
+          sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
+      # 编译 APK
       - name: Build APK
         run: gradle assembleDebug
 
+      # 上传 APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MedievalRTS-debug
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
