@@ -1,3 +1,4 @@
+
 package com.example.medievalrts
 
 import android.content.Context
@@ -23,11 +24,21 @@ class GameView(context: Context) : View(context) {
 
     private var previousX = 0f
     private var previousY = 0f
-
     private var previousDistance = 0f
 
     init {
         isFocusable = true
+    }
+
+    // 重新开始游戏，生成一张随机地图
+    fun newGame() {
+        engine.newGame()
+
+        previousX = 0f
+        previousY = 0f
+        previousDistance = 0f
+
+        invalidate()
     }
 
     fun resumeGame() {
@@ -53,10 +64,7 @@ class GameView(context: Context) : View(context) {
             lastFrameTime = now
         }
 
-        val delta = (
-            now - lastFrameTime
-        ) / 1_000_000_000f
-
+        val delta = (now - lastFrameTime) / 1_000_000_000f
         lastFrameTime = now
 
         if (running) {
@@ -100,13 +108,11 @@ class GameView(context: Context) : View(context) {
                     if (previousDistance > 0f && distance > 0f) {
                         val factor = distance / previousDistance
 
-                        val focusX = (
-                            event.getX(0) + event.getX(1)
-                        ) / 2f
+                        val focusX =
+                            (event.getX(0) + event.getX(1)) / 2f
 
-                        val focusY = (
-                            event.getY(0) + event.getY(1)
-                        ) / 2f
+                        val focusY =
+                            (event.getY(0) + event.getY(1)) / 2f
 
                         engine.camera.setZoom(
                             factor,
