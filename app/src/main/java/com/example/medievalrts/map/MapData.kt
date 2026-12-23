@@ -1,3 +1,4 @@
+
 package com.example.medievalrts.map
 
 object TileType {
@@ -19,9 +20,7 @@ class MapData(
     }
 
     fun getTile(x: Int, y: Int): Int {
-        if (x !in 0 until width ||
-            y !in 0 until height
-        ) {
+        if (x !in 0 until width || y !in 0 until height) {
             return TileType.WATER
         }
 
@@ -29,18 +28,15 @@ class MapData(
     }
 
     fun setTile(x: Int, y: Int, type: Int) {
-        if (x !in 0 until width ||
-            y !in 0 until height
-        ) {
+        if (x !in 0 until width || y !in 0 until height) {
             return
         }
 
         tiles[y * width + x] = type
     }
 
-    fun worldWidth(): Float =
-        width * tileSize
+    fun worldWidth(): Float = width * tileSize
 
-    fun worldHeight(): Float =
-        height * tileSize
+    fun worldHeight(): Float = height * tileSize
 }
+
