@@ -1,9 +1,9 @@
 
+
 package com.example.medievalrts.graphics
 
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.graphics.RectF
 import com.example.medievalrts.map.*
 import kotlin.math.abs
 
@@ -13,8 +13,6 @@ class TerrainRenderer {
         isAntiAlias = false
         style = Paint.Style.FILL
     }
-
-    private val tileRect = RectF()
 
     private val grassColors = intArrayOf(
         0xFF526B38.toInt(),
@@ -35,7 +33,6 @@ class TerrainRenderer {
         canvas.drawColor(0xFF263B28.toInt())
 
         val zoom = camera.zoom
-        val tileSize = map.tileSize
 
         val left = camera.visibleLeft()
         val top = camera.visibleTop()
@@ -71,6 +68,7 @@ class TerrainRenderer {
 
         for (y in chunk.startY until endY) {
             for (x in chunk.startX until endX) {
+
                 val type = map.getTile(x, y)
 
                 val px = x * tileSize
@@ -78,7 +76,6 @@ class TerrainRenderer {
 
                 drawTile(
                     canvas,
-                    map,
                     type,
                     px,
                     py,
@@ -92,7 +89,6 @@ class TerrainRenderer {
 
     private fun drawTile(
         canvas: Canvas,
-        map: MapData,
         type: Int,
         x: Float,
         y: Float,
@@ -100,14 +96,8 @@ class TerrainRenderer {
         gridX: Int,
         gridY: Int
     ) {
-        tileRect.set(
-            x,
-            y,
-            x + size + 0.5f,
-            y + size + 0.5f
-        )
-
         when (type) {
+
             TileType.GRASS -> drawGrass(
                 canvas, x, y, size, gridX, gridY
             )
@@ -146,11 +136,18 @@ class TerrainRenderer {
         val variation = hash(gx, gy, 1) % grassColors.size
 
         paint.color = grassColors[variation]
-        canvas.drawRect(x, y, x + size + 0.5f, y + size + 0.5f, paint)
+
+        canvas.drawRect(
+            x, y,
+            x + size + 0.5f,
+            y + size + 0.5f,
+            paint
+        )
 
         // 小片深色草地
         if (hash(gx, gy, 2) % 3 == 0) {
             paint.color = 0xFF405A32.toInt()
+
             canvas.drawRect(
                 x + size * 0.12f,
                 y + size * 0.68f,
@@ -184,6 +181,7 @@ class TerrainRenderer {
         // 零星碎石
         if (hash(gx, gy, 4) % 13 == 0) {
             paint.color = 0xFFAAA58A.toInt()
+
             canvas.drawRect(
                 x + size * 0.70f,
                 y + size * 0.72f,
@@ -194,7 +192,7 @@ class TerrainRenderer {
         }
     }
 
-    // 森林：树影、树干、树冠和高光
+    // 森林
     private fun drawForest(
         canvas: Canvas,
         x: Float,
@@ -204,7 +202,13 @@ class TerrainRenderer {
         gy: Int
     ) {
         paint.color = 0xFF3D542F.toInt()
-        canvas.drawRect(x, y, x + size + 0.5f, y + size + 0.5f, paint)
+
+        canvas.drawRect(
+            x, y,
+            x + size + 0.5f,
+            y + size + 0.5f,
+            paint
+        )
 
         val variation = hash(gx, gy, 5) % 3
 
@@ -214,6 +218,7 @@ class TerrainRenderer {
 
         // 地面阴影
         paint.color = 0xFF263D25.toInt()
+
         canvas.drawOval(
             x + size * 0.18f,
             y + size * 0.48f,
@@ -224,6 +229,7 @@ class TerrainRenderer {
 
         // 树干
         paint.color = 0xFF68472C.toInt()
+
         canvas.drawRect(
             centerX - size * 0.07f,
             centerY + size * 0.05f,
@@ -234,6 +240,7 @@ class TerrainRenderer {
 
         // 树冠底层
         paint.color = 0xFF244326.toInt()
+
         canvas.drawCircle(
             centerX + size * 0.04f,
             centerY + size * 0.04f,
@@ -257,6 +264,7 @@ class TerrainRenderer {
 
         // 树冠高光
         paint.color = 0xFF73914A.toInt()
+
         canvas.drawCircle(
             centerX - size * 0.12f,
             centerY - size * 0.12f,
@@ -266,6 +274,7 @@ class TerrainRenderer {
 
         // 树冠暗部
         paint.color = 0xFF2D512C.toInt()
+
         canvas.drawCircle(
             centerX + size * 0.17f,
             centerY + size * 0.13f,
@@ -276,6 +285,7 @@ class TerrainRenderer {
         // 少量亮叶
         if (hash(gx, gy, 6) % 2 == 0) {
             paint.color = 0xFF91A85A.toInt()
+
             canvas.drawRect(
                 centerX - size * 0.20f,
                 centerY - size * 0.20f,
@@ -296,11 +306,18 @@ class TerrainRenderer {
         gy: Int
     ) {
         paint.color = 0xFF315B78.toInt()
-        canvas.drawRect(x, y, x + size + 0.5f, y + size + 0.5f, paint)
+
+        canvas.drawRect(
+            x, y,
+            x + size + 0.5f,
+            y + size + 0.5f,
+            paint
+        )
 
         // 水底深色区域
         if (hash(gx, gy, 7) % 3 == 0) {
             paint.color = 0xFF294D6A.toInt()
+
             canvas.drawRect(
                 x + size * 0.10f,
                 y + size * 0.65f,
@@ -312,6 +329,7 @@ class TerrainRenderer {
 
         // 水面波纹
         paint.color = 0xFF56839A.toInt()
+
         val offset = hash(gx, gy, 8) % 12
 
         canvas.drawRect(
@@ -324,6 +342,7 @@ class TerrainRenderer {
 
         if (hash(gx, gy, 9) % 2 == 0) {
             paint.color = 0xFF79A1A8.toInt()
+
             canvas.drawRect(
                 x + size * 0.62f,
                 y + size * 0.70f,
@@ -344,9 +363,16 @@ class TerrainRenderer {
         gy: Int
     ) {
         paint.color = 0xFF829B79.toInt()
-        canvas.drawRect(x, y, x + size + 0.5f, y + size + 0.5f, paint)
+
+        canvas.drawRect(
+            x, y,
+            x + size + 0.5f,
+            y + size + 0.5f,
+            paint
+        )
 
         paint.color = 0xFF9BA887.toInt()
+
         canvas.drawRect(
             x + size * 0.12f,
             y + size * 0.18f,
@@ -358,6 +384,7 @@ class TerrainRenderer {
         // 河岸小石子
         if (hash(gx, gy, 10) % 3 == 0) {
             paint.color = 0xFFC0B89A.toInt()
+
             canvas.drawRect(
                 x + size * 0.68f,
                 y + size * 0.63f,
@@ -378,10 +405,17 @@ class TerrainRenderer {
         gy: Int
     ) {
         paint.color = 0xFF806443.toInt()
-        canvas.drawRect(x, y, x + size + 0.5f, y + size + 0.5f, paint)
+
+        canvas.drawRect(
+            x, y,
+            x + size + 0.5f,
+            y + size + 0.5f,
+            paint
+        )
 
         // 道路中央较浅的泥土
         paint.color = 0xFFA0845A.toInt()
+
         canvas.drawRect(
             x,
             y + size * 0.20f,
@@ -392,6 +426,7 @@ class TerrainRenderer {
 
         // 车辙
         paint.color = 0xFF70563C.toInt()
+
         canvas.drawRect(
             x + size * 0.20f,
             y + size * 0.28f,
@@ -411,6 +446,7 @@ class TerrainRenderer {
         // 小碎石
         if (hash(gx, gy, 11) % 3 == 0) {
             paint.color = 0xFFC1A77A.toInt()
+
             canvas.drawRect(
                 x + size * 0.43f,
                 y + size * 0.43f,
@@ -431,10 +467,17 @@ class TerrainRenderer {
         gy: Int
     ) {
         paint.color = 0xFF62665C.toInt()
-        canvas.drawRect(x, y, x + size + 0.5f, y + size + 0.5f, paint)
+
+        canvas.drawRect(
+            x, y,
+            x + size + 0.5f,
+            y + size + 0.5f,
+            paint
+        )
 
         // 岩石阴影
         paint.color = 0xFF414940.toInt()
+
         canvas.drawRect(
             x + size * 0.16f,
             y + size * 0.50f,
@@ -445,6 +488,7 @@ class TerrainRenderer {
 
         // 主岩块
         paint.color = 0xFF92958A.toInt()
+
         canvas.drawRect(
             x + size * 0.18f,
             y + size * 0.20f,
@@ -455,6 +499,7 @@ class TerrainRenderer {
 
         // 岩石高光
         paint.color = 0xFFC0BDA9.toInt()
+
         canvas.drawRect(
             x + size * 0.27f,
             y + size * 0.23f,
@@ -465,6 +510,7 @@ class TerrainRenderer {
 
         // 岩石裂纹
         paint.color = 0xFF555A52.toInt()
+
         canvas.drawRect(
             x + size * 0.48f,
             y + size * 0.36f,
@@ -476,6 +522,7 @@ class TerrainRenderer {
         // 少量矿石色斑
         if (hash(gx, gy, 12) % 3 == 0) {
             paint.color = 0xFFB2A77B.toInt()
+
             canvas.drawRect(
                 x + size * 0.65f,
                 y + size * 0.70f,
@@ -486,7 +533,7 @@ class TerrainRenderer {
         }
     }
 
-    // 稳定的格子哈希：同一格每次绘制都得到相同细节
+    // 稳定的格子哈希
     private fun hash(x: Int, y: Int, salt: Int): Int {
         var value = x * 374761393 +
             y * 668265263 +
@@ -499,24 +546,3 @@ class TerrainRenderer {
     }
 }
 
-        x: Float,
-        y: Float,
-        size: Float,
-        gridX: Int,
-        gridY: Int
-    ) {
-        if ((gridX * 17 + gridY * 23) % 7 != 0) {
-            return
-        }
-
-        paint.color = 0xFF879657.toInt()
-
-        canvas.drawRect(
-            x + size * 0.25f,
-            y + size * 0.3f,
-            x + size * 0.38f,
-            y + size * 0.42f,
-            paint
-        )
-    }
-}
