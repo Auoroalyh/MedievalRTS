@@ -1,18 +1,35 @@
+
 package com.example.medievalrts.core
 
 import com.example.medievalrts.map.*
 
 class GameEngine {
 
-    val map: MapData =
-        MapGenerator(seed = 20261223).generate()
+    // 当前地图
+    var map: MapData = MapGenerator().generate()
+        private set
 
-    val camera = Camera(map)
+    // 当前摄像机
+    var camera: Camera = Camera(map)
+        private set
 
-    val chunks = MapChunkManager(map)
+    // 当前地图区块管理器
+    var chunks: MapChunkManager = MapChunkManager(map)
+        private set
+
+    // 开始新游戏：重新生成随机地图
+    fun newGame() {
+        map = MapGenerator().generate()
+
+        // 新地图需要重新创建摄像机
+        camera = Camera(map)
+
+        // 新地图需要重新创建区块管理器
+        chunks = MapChunkManager(map)
+    }
 
     fun update(deltaTime: Float) {
-        // 第一阶段暂时没有单位和战斗逻辑。
-        // 后续在这里统一更新游戏系统。
+        // 后续加入单位、建筑、资源和战斗逻辑。
     }
 }
+
