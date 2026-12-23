@@ -1,4 +1,5 @@
 
+
 package com.example.medievalrts
 
 import android.content.Context
@@ -169,3 +170,4 @@ class GameView(context: Context) : View(context) {
         return hypot(dx, dy)
     }
 }
+
